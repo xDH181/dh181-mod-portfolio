@@ -1,0 +1,69 @@
+/* ==========================================================================
+   DH181 — Mod_Porfolio 3-Tier Design Tokens
+   Direction: Dual-Contrast (Dark Elden-Forge × Neo-Brutalist Game Zine)
+   ========================================================================== */
+
+:root {
+  /* Dark Layer (Hero Banner & Mod Showcase) */
+  --bg-dark-canvas: #0b0a0f;
+  --bg-dark-surface: #16141e;
+  --bg-dark-elevated: #211e2d;
+  --text-dark-primary: #faf7f2;
+  --text-dark-secondary: #c8c2b8;
+  --border-dark-subtle: rgba(250, 247, 242, 0.16);
+
+  /* Bright Game-Zine Layer (Bio & Skills — inspired by JD.png, H1, V1, V2) */
+  --bg-light-canvas: #f6f1e7;
+  --bg-light-surface: #fffdf9;
+  --bg-light-muted: #ede5d8;
+  --text-light-primary: #141210;
+  --text-light-secondary: #46403b;
+  --border-ink: #141210;
+
+  /* Brand & Semantic Accents */
+  --accent-ember: #e85d2a;
+  --accent-ember-hover: #d14a1a;
+  --accent-ember-ink: #b83e12;
+  --accent-prinny: #3b3b8c;
+  --accent-prinny-bright: #5254b8;
+  --accent-gold: #eab308;
+
+  /* Pop Comic Card Surfaces (from H1.png & V1.png — WCAG AAA ink contrast) */
+  --card-sky: #dbeafe;
+  --card-sun: #fef3c7;
+  --card-crimson: #fee2e2;
+  --card-lavender: #ede9fe;
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* 8dp Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Radii & Neo-Brutalist Shadows */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  --shadow-ink-sm: 3px 3px 0 var(--border-ink);
+  --shadow-ink-md: 5px 5px 0 var(--border-ink);
+  --shadow-ember-md: 5px 5px 0 var(--accent-ember);
+  --shadow-ember-lg: 7px 7px 0 var(--accent-ember);
+  --shadow-forge: 0 20px 48px rgba(0, 0, 0, 0.48);
+
+  /* Motion Timing */
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+}
