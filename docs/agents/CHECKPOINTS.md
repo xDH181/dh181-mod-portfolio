@@ -4,3 +4,4 @@
 |:---|:---:|:---|:---|:---|:---:|:---|
 | Baseline | 0 | Project Baseline | 9adf7e1 | main | 2026-12-07 | Initial baseline with original user assets & info |
 | Auto | 1 | foundation | 0a10ea456b39e3ea2f6d5c0c85d09e09d3f811db | backup/auto-1 | 2026-12-07 22:29:05 | Passed Gate Backup |
+| Auto | 2 | hero-and-motion | 159b7ad1cd7301eb9e419af2e2c551378e8c771e | backup/auto-2 | 2026-12-07 23:06:54 | Passed Gate Backup |
