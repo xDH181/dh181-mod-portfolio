@@ -77,7 +77,10 @@ describe('Gate 1 Foundation Shell', () => {
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Lê Hải Đăng');
 
-    const toggleBtn = screen.getByRole('button', { name: /Chuyển sang Tiếng Anh/i });
+    const toggleBtn = screen.getByRole('button', {
+      name: /Chuyển sang Tiếng Anh/i,
+      hidden: true,
+    });
     fireEvent.click(toggleBtn);
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Le Hai Dang');

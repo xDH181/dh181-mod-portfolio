@@ -1,176 +1,200 @@
-import { Globe, Layers, CheckCircle2 } from 'lucide-react';
+import { useCallback, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
+import { useGSAP } from '@gsap/react';
+import { HeroSection } from './components/HeroSection';
+import { PrinnyCursor } from './components/PrinnyCursor';
+import { TopNav, type SectionId } from './components/TopNav';
 import {
   JD_ROLE_FIT_BARS,
-  MEDIA_PATHS,
   PORTFOLIO_CONFIG,
 } from './data/portfolioConfig';
-import { GAME_LITERACY_GENRES } from './data/gameLiteracy';
-import { FLAGSHIP_PROJECTS, MOD_VAULT_CLIPS } from './data/projects';
 import { useLanguage } from './hooks/useLanguage';
+import { usePointerCapability } from './hooks/usePointerCapability';
 
-/**
- * Gate 1 Foundation Shell
- * Xác minh Design Tokens, Bilingual VN/EN, Media Assets & Data Architecture
- * Các chương giao diện tương tác đầy đủ sẽ được xây dựng ở Gate 2, Gate 3 và Gate 4.
- */
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, useGSAP);
+
+const SECTION_IDS: SectionId[] = ['hero', 'about', 'skills', 'projects', 'contact'];
+
 export function App() {
-  const { lang, t, toggleLang, pick } = useLanguage();
+  const { t, pick } = useLanguage();
+  const { prefersReducedMotion } = usePointerCapability();
+  const appRef = useRef<HTMLDivElement | null>(null);
+  const [activeSection, setActiveSection] = useState<SectionId>('hero');
+
+  useGSAP(
+    () => {
+      // Track active section in top-to-bottom order so TopNav & Progress Rail adapt seamlessly
+      SECTION_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 45%',
+          end: 'bottom 45%',
+          onEnter: () => setActiveSection(id),
+          onEnterBack: () => setActiveSection(id),
+        });
+      });
+
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.utils.toArray<HTMLElement>('.chapter-transition').forEach((panel) => {
+          gsap.from(panel, {
+            y: 36,
+            opacity: 0,
+            duration: 0.7,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: panel,
+              start: 'top 82%',
+              once: true,
+            },
+          });
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: appRef },
+  );
+
+  const handleNavigate = useCallback(
+    (id: SectionId) => {
+      const target = document.getElementById(id);
+      if (!target) return;
+
+      if (prefersReducedMotion) {
+        target.scrollIntoView({ behavior: 'auto' });
+        setActiveSection(id);
+        return;
+      }
+
+      gsap.to(window, {
+        duration: 0.85,
+        scrollTo: { y: target, offsetY: 0 },
+        ease: 'power3.inOut',
+      });
+    },
+    [prefersReducedMotion],
+  );
 
   return (
-    <div className="min-h-dvh bg-[var(--bg-dark-canvas)] text-[var(--text-dark-primary)]">
-      <header className="sticky top-0 z-40 border-b border-[var(--border-dark-subtle)] bg-[var(--bg-dark-canvas)]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3">
-            <img
-              src={MEDIA_PATHS.prinnyHero}
-              alt="DH181 Prinny Mascot"
-              className="h-9 w-9 rounded-full border border-[var(--accent-ember)] bg-[var(--bg-dark-elevated)] object-contain p-0.5"
-            />
-            <div>
-              <p className="font-mono text-xs font-semibold text-[var(--accent-ember)]">
-                {PORTFOLIO_CONFIG.roleCode}
-              </p>
-              <p className="text-sm font-bold leading-tight">
-                {PORTFOLIO_CONFIG.fullName} · {PORTFOLIO_CONFIG.alias}
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={toggleLang}
-            aria-label={t.nav.langToggleLabel}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border-dark-subtle)] bg-[var(--bg-dark-surface)] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-dark-primary)] transition hover:border-[var(--accent-ember)]"
-          >
-            <Globe className="h-4 w-4 text-[var(--accent-ember)]" />
-            <span>{lang === 'vi' ? 'VI / EN' : 'EN / VI'}</span>
-          </button>
-        </div>
-      </header>
+    <div ref={appRef} className="min-h-dvh bg-[var(--bg-dark-canvas)] text-[var(--text-dark-primary)]">
+      <PrinnyCursor />
+      <TopNav activeSection={activeSection} onNavigate={handleNavigate} />
 
       <main>
-        {/* Gate 1 Foundation Overview — Dark Layer Preview */}
-        <section id="hero" className="bg-forge-grid px-4 py-16 sm:px-6 sm:py-24">
-          <div className="mx-auto max-w-6xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-ember)]/50 bg-[var(--accent-ember)]/15 px-4 py-1.5 font-mono text-xs font-bold tracking-wide text-[var(--accent-ember)]">
-              <Layers className="h-3.5 w-3.5" />
-              <span>GATE 1 FOUNDATION · {t.hero.badge}</span>
-            </div>
+        {/* PAGE 1: Pure Full-Bleed Responsive Auto-Loop Video Banner */}
+        <HeroSection />
 
-            <h1 className="mt-6 text-4xl font-extrabold tracking-tight sm:text-6xl">
-              {t.hero.headline}{' '}
-              <span className="text-[var(--accent-ember)]">({PORTFOLIO_CONFIG.alias})</span>
-            </h1>
-
-            <p className="mt-4 max-w-2xl text-lg text-[var(--text-dark-secondary)]">
-              {pick(PORTFOLIO_CONFIG.roleTagline)}
+        {/* PAGE 2 Preview Shell (Full interactive Bio & 11-Genre Atlas coming in Gate 3) */}
+        <section
+          id="about"
+          data-section="about"
+          className="bg-zine-grid min-h-[90dvh] px-4 py-24 text-[var(--text-light-primary)] sm:px-6"
+        >
+          <div className="chapter-transition mx-auto max-w-6xl">
+            <p className="font-mono text-xs font-bold tracking-wider text-[var(--accent-ember-ink)]">
+              {t.about.sectionTag}
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold sm:text-5xl">
+              {t.about.sectionTitle}
+            </h2>
+            <p className="mt-3 max-w-2xl text-base text-[var(--text-light-secondary)]">
+              {pick(PORTFOLIO_CONFIG.major)} · {pick(PORTFOLIO_CONFIG.university)}
             </p>
 
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="forge-card p-6">
-                <p className="font-mono text-xs text-[var(--accent-gold)]">DESIGN SYSTEM</p>
-                <p className="mt-2 text-2xl font-extrabold">Dual-Contrast</p>
-                <p className="mt-1 text-sm text-[var(--text-dark-secondary)]">
-                  Dark Elden-Forge × Neo-Brutalist Game Zine
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              <div className="jd-card p-6">
+                <p className="font-mono text-xs font-bold text-[var(--accent-ember-ink)]">
+                  {t.about.jdCardHeader}
                 </p>
-              </div>
-              <div className="forge-card p-6">
-                <p className="font-mono text-xs text-[var(--accent-gold)]">GAME LITERACY</p>
-                <p className="mt-2 text-2xl font-extrabold">
-                  {GAME_LITERACY_GENRES.length} Genres
-                </p>
-                <p className="mt-1 text-sm text-[var(--text-dark-secondary)]">
-                  {t.about.literacyHint}
-                </p>
-              </div>
-              <div className="forge-card p-6">
-                <p className="font-mono text-xs text-[var(--accent-gold)]">MOD CASE STUDIES</p>
-                <p className="mt-2 text-2xl font-extrabold">
-                  {FLAGSHIP_PROJECTS.length} Flagships
-                </p>
-                <p className="mt-1 text-sm text-[var(--text-dark-secondary)]">
-                  + {MOD_VAULT_CLIPS.length} web-optimized clips
-                </p>
-              </div>
-              <div className="forge-card p-6">
-                <p className="font-mono text-xs text-[var(--accent-gold)]">JD ALIGNMENT</p>
-                <p className="mt-2 text-2xl font-extrabold">
-                  {JD_ROLE_FIT_BARS.length} Core Pillars
-                </p>
-                <p className="mt-1 text-sm text-[var(--text-dark-secondary)]">
-                  {PORTFOLIO_CONFIG.roleCode}
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Gate 1 Foundation Preview — Bright Game-Zine Layer Preview */}
-        <section id="about" className="bg-zine-grid px-4 py-16 text-[var(--text-light-primary)] sm:px-6">
-          <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
-            <div className="jd-card p-6">
-              <p className="font-mono text-xs font-bold tracking-wider text-[var(--accent-ember-ink)]">
-                {t.about.jdCardHeader}
-              </p>
-              <h2 className="mt-2 text-2xl font-extrabold">{t.about.sectionTitle}</h2>
-              <p className="mt-2 text-sm text-[var(--text-light-secondary)]">
-                {pick(PORTFOLIO_CONFIG.major)} · {pick(PORTFOLIO_CONFIG.university)}
-              </p>
-              <div className="mt-5 space-y-3">
-                {JD_ROLE_FIT_BARS.map((bar) => (
-                  <div key={bar.id} className="grid grid-cols-[150px_1fr] items-center gap-3">
-                    <span className="text-sm font-bold">{pick(bar.label)}</span>
-                    <div className="grid grid-cols-5 gap-1.5" aria-label={`${bar.score}/5`}>
-                      {[1, 2, 3, 4, 5].map((step) => (
-                        <span
-                          key={step}
-                          className="h-3 rounded-sm"
-                          style={{
-                            backgroundColor:
-                              step <= bar.score ? 'var(--border-ink)' : 'var(--bg-light-muted)',
-                          }}
-                        />
-                      ))}
+                <div className="mt-4 space-y-3">
+                  {JD_ROLE_FIT_BARS.map((bar) => (
+                    <div key={bar.id} className="grid grid-cols-[150px_1fr] items-center gap-3">
+                      <span className="text-sm font-bold">{pick(bar.label)}</span>
+                      <div className="grid grid-cols-5 gap-1.5">
+                        {[1, 2, 3, 4, 5].map((step) => (
+                          <span
+                            key={step}
+                            className="h-3 rounded-sm"
+                            style={{
+                              backgroundColor:
+                                step <= bar.score ? 'var(--border-ink)' : 'var(--bg-light-muted)',
+                            }}
+                          />
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
 
-            <div className="zine-card p-6" style={{ backgroundColor: 'var(--card-sun)' }}>
-              <p className="font-mono text-xs font-bold tracking-wider text-[var(--accent-prinny)]">
-                ROADMAP · 4 GATES
-              </p>
-              <h2 className="mt-2 text-2xl font-extrabold">Foundation Ready</h2>
-              <ul className="mt-4 space-y-2.5 text-sm font-medium">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-prinny)]" />
-                  <span>
-                    <strong>Gate 1:</strong> Architecture, Design System, Media Pipeline & Config
-                  </span>
-                </li>
-                <li className="flex items-start gap-2 opacity-75">
-                  <span className="mt-0.5 font-mono text-xs font-bold">[02]</span>
-                  <span>
-                    <strong>Gate 2:</strong> Page 1 Auto-Loop Hero, Prinny Cursor & Smooth Motion
-                  </span>
-                </li>
-                <li className="flex items-start gap-2 opacity-75">
-                  <span className="mt-0.5 font-mono text-xs font-bold">[03]</span>
-                  <span>
-                    <strong>Gate 3:</strong> Page 2 Bio + 11-Genre Atlas & Page 2.1 Skills Cloud
-                  </span>
-                </li>
-                <li className="flex items-start gap-2 opacity-75">
-                  <span className="mt-0.5 font-mono text-xs font-bold">[04]</span>
-                  <span>
-                    <strong>Gate 4:</strong> Page 3 Mod Showcase, 9-Clip Vault & 5-Viewport QA
-                  </span>
-                </li>
-              </ul>
+              <div className="zine-card p-6" style={{ backgroundColor: 'var(--card-sun)' }}>
+                <p className="font-mono text-xs font-bold text-[var(--accent-prinny)]">
+                  COMING IN GATE 3
+                </p>
+                <p className="mt-2 text-lg font-extrabold">{t.about.literacyTitle}</p>
+                <p className="mt-2 text-sm text-[var(--text-light-secondary)]">
+                  {t.about.experienceSummary}
+                </p>
+              </div>
             </div>
           </div>
         </section>
+
+        {/* PAGE 2.1 Preview Anchor (Full Thought-Cloud Skills coming in Gate 3) */}
+        <section
+          id="skills"
+          data-section="skills"
+          className="bg-zine-grid border-t-2 border-[var(--border-ink)] px-4 py-24 text-[var(--text-light-primary)] sm:px-6"
+        >
+          <div className="chapter-transition mx-auto max-w-6xl">
+            <p className="font-mono text-xs font-bold tracking-wider text-[var(--accent-prinny)]">
+              {t.skills.sectionTag}
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">{t.skills.sectionTitle}</h2>
+            <p className="mt-3 max-w-2xl text-sm text-[var(--text-light-secondary)]">
+              {t.skills.workflowNote}
+            </p>
+          </div>
+        </section>
+
+        {/* PAGE 3 Preview Anchor (Full 4 Flagship Mods + 9-Clip Vault coming in Gate 4) */}
+        <section
+          id="projects"
+          data-section="projects"
+          className="bg-forge-grid min-h-[60dvh] border-t-4 border-[var(--accent-ember)] px-4 py-24 text-[var(--text-dark-primary)] sm:px-6"
+        >
+          <div className="chapter-transition mx-auto max-w-6xl">
+            <p className="font-mono text-xs font-bold tracking-wider text-[var(--accent-gold)]">
+              {t.projects.sectionTag}
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">{t.projects.sectionTitle}</h2>
+            <p className="mt-3 max-w-2xl text-sm text-[var(--text-dark-secondary)]">
+              {t.projects.sectionSubtitle}
+            </p>
+          </div>
+        </section>
+
+        {/* PAGE 4 Contact Anchor (Full Recruiter CTA Footer coming in Gate 4) */}
+        <footer
+          id="contact"
+          data-section="contact"
+          className="border-t border-[var(--border-dark-subtle)] bg-[var(--bg-dark-surface)] px-4 py-16 text-[var(--text-dark-primary)] sm:px-6"
+        >
+          <div className="mx-auto max-w-6xl">
+            <p className="font-mono text-xs font-bold text-[var(--accent-ember)]">
+              {t.contact.badge}
+            </p>
+            <p className="mt-2 text-lg font-bold">
+              {PORTFOLIO_CONFIG.email} · {PORTFOLIO_CONFIG.phone}
+            </p>
+          </div>
+        </footer>
       </main>
     </div>
   );
