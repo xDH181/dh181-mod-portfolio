@@ -1,8 +1,8 @@
-# GATE STATE
+﻿# GATE STATE
 
 Current Gate: Gate 1 - foundation
-Status: WAITING_FOR_USER
+Status: PASSED
 Working Branch: work/gate-01-foundation
-Last Passed Gate: None (Baseline 0 committed at 9adf7e1)
-Last Automatic Backup: None (will be created only after USER PASS GATE 1)
-Known Issues: portfolioUrl uses a default deploy URL placeholder until deployment is live.
+Last Passed Gate: Gate 1
+Last Automatic Backup: backup/auto-1 (0a10ea456b39e3ea2f6d5c0c85d09e09d3f811db)
+Known Issues: None
