@@ -92,7 +92,7 @@ export function AboutSection() {
         {/* Section Eyebrow & Heading */}
         <div className="about-reveal mb-8 flex flex-col gap-3 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--border-ink)] bg-[var(--card-sun)] px-3.5 py-1 font-mono text-xs font-bold tracking-wider text-[var(--text-light-primary)] shadow-[3px_3px_0_#141210]">
+            <span className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--border-ink)] bg-[var(--card-sun)] px-3.5 py-1 font-mono text-xs font-bold tracking-wider text-[var(--text-light-primary)] shadow-[3px_3px_0_var(--border-ink)]">
               {t.about.sectionTag}
             </span>
             <h2 className="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">
@@ -105,7 +105,7 @@ export function AboutSection() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-[var(--border-ink)] bg-[var(--bg-light-surface)] px-4 py-2 text-xs font-bold text-[var(--text-light-primary)] shadow-[3px_3px_0_#141210] transition-transform hover:-translate-y-0.5"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-[var(--border-ink)] bg-[var(--bg-light-surface)] px-4 py-2 text-xs font-bold text-[var(--text-light-primary)] shadow-[3px_3px_0_var(--border-ink)] transition-transform hover:-translate-y-0.5"
             >
               {copied ? (
                 <Check className="h-4 w-4 text-emerald-700" />
@@ -122,7 +122,7 @@ export function AboutSection() {
               href={PORTFOLIO_CONFIG.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-[var(--border-ink)] bg-[var(--accent-prinny)] px-4 py-2 text-xs font-bold text-[#fffdf9] shadow-[3px_3px_0_#141210] transition-transform hover:-translate-y-0.5"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-[var(--border-ink)] bg-[var(--accent-prinny)] px-4 py-2 text-xs font-bold text-white shadow-[3px_3px_0_var(--border-ink)] transition-transform hover:-translate-y-0.5"
             >
               <Github className="h-4 w-4" />
               <span className="font-mono">xDH181</span>
@@ -133,9 +133,9 @@ export function AboutSection() {
         {/* Main H1 (Desktop) / V1 (Mobile) Inspired Asymmetric Layout */}
         <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
           {/* Left Identity Pillar (H1.png Mascot + Bold Comic Logotype; V1.png centered on Mobile) */}
-          <div className="about-reveal flex flex-col items-center rounded-[22px] border-[2.5px] border-[var(--border-ink)] bg-[var(--bg-light-surface)] p-6 text-center shadow-[5px_5px_0_#141210] lg:col-span-4 lg:sticky lg:top-24">
+          <div className="about-reveal flex flex-col items-center rounded-[22px] border-[2.5px] border-[var(--border-ink)] bg-[var(--bg-light-surface)] p-6 text-center shadow-[5px_5px_0_var(--border-ink)] lg:col-span-4 lg:sticky lg:top-24">
             <div className="mb-3 flex w-full items-center justify-between">
-              <span className="rounded-full border-2 border-[var(--border-ink)] bg-[var(--accent-ember)] px-3 py-1 font-mono text-[11px] font-bold text-[#fffdf9]">
+              <span className="rounded-full border-2 border-[var(--border-ink)] bg-[var(--accent-ember)] px-3 py-1 font-mono text-[11px] font-bold text-white">
                 {PORTFOLIO_CONFIG.roleCode}
               </span>
               <span className="font-mono text-xs font-bold text-[var(--text-light-secondary)]">
@@ -147,37 +147,37 @@ export function AboutSection() {
             <div className="relative my-2 flex h-56 w-56 items-center justify-center sm:h-64 sm:w-64">
               <div
                 aria-hidden="true"
-                className="absolute inset-4 rounded-full border-2 border-dashed border-[var(--accent-prinny)]/35 bg-[var(--card-sky)]/55"
+                className="absolute inset-4 rounded-full border-2 border-dashed border-[var(--accent-prinny)]/40 bg-[var(--card-sky)]/75"
               />
               <img
                 src={MEDIA_PATHS.prinnyHero}
                 alt="Hero Prinny Mascot — DH181"
                 width={240}
                 height={240}
-                className="prinny-idle-float relative z-10 hidden h-56 w-56 object-contain drop-shadow-[0_10px_14px_rgba(20,18,16,0.22)] lg:block"
+                className="prinny-idle-float relative z-10 hidden h-56 w-56 object-contain drop-shadow-[0_10px_14px_rgba(22,24,48,0.25)] lg:block"
               />
               <img
                 src={MEDIA_PATHS.prinnyWave}
                 alt="Waving Prinny Mascot — DH181"
                 width={220}
                 height={220}
-                className="prinny-idle-float relative z-10 h-52 w-52 object-contain drop-shadow-[0_10px_14px_rgba(20,18,16,0.22)] lg:hidden"
+                className="prinny-idle-float relative z-10 h-52 w-52 object-contain drop-shadow-[0_10px_14px_rgba(22,24,48,0.25)] lg:hidden"
               />
             </div>
 
-            {/* Bold Comic Logotype inspired by H1.png ("Lê Hải ĐĂNG · DH181") */}
+            {/* Bold Comic Logotype inspired by H1.png in Prinny Cobalt */}
             <div className="mt-2 w-full">
-              <div className="flex items-center justify-center gap-3 font-display text-lg font-extrabold tracking-tight text-[#0369a1]">
+              <div className="flex items-center justify-center gap-3 font-display text-lg font-extrabold tracking-tight text-[var(--accent-prinny)]">
                 <span>Lê Hải</span>
-                <span className="rounded-md border-2 border-[var(--border-ink)] bg-[var(--card-sky)] px-2 py-0.5 font-mono text-xs font-extrabold text-[var(--accent-prinny)]">
+                <span className="rounded-md border-2 border-[var(--border-ink)] bg-[var(--card-sun)] px-2 py-0.5 font-mono text-xs font-extrabold text-[var(--text-light-primary)]">
                   {PORTFOLIO_CONFIG.alias}
                 </span>
               </div>
               <p
-                className="mt-1 font-display text-5xl font-extrabold leading-none tracking-tight text-[#1d4ed8]"
+                className="mt-1 font-display text-5xl font-extrabold leading-none tracking-tight text-[var(--accent-prinny)]"
                 style={{
-                  textShadow: '3px 3px 0 #141210',
-                  WebkitTextStroke: '1px #141210',
+                  textShadow: '3px 3px 0 #161830',
+                  WebkitTextStroke: '1px #161830',
                 }}
               >
                 ĐĂNG
@@ -268,7 +268,7 @@ export function AboutSection() {
                     {t.about.jdCardSubtitle}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[var(--border-ink)] bg-[#141210] px-3.5 py-2 font-mono text-xs font-bold text-[#fffdf9]">
+                <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--accent-prinny)] px-3.5 py-2 font-mono text-xs font-bold text-white">
                   <Sparkles className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
                   <span>JD MATCH</span>
                 </span>
@@ -349,10 +349,12 @@ export function AboutSection() {
                   className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-[var(--border-ink)] px-4 py-2 text-xs font-extrabold transition-all sm:text-sm"
                   style={{
                     backgroundColor: isSelected
-                      ? 'var(--border-ink)'
+                      ? 'var(--accent-prinny)'
                       : 'var(--bg-light-surface)',
-                    color: isSelected ? '#fffdf9' : 'var(--text-light-primary)',
-                    boxShadow: isSelected ? '3px 3px 0 var(--accent-ember)' : '2px 2px 0 #141210',
+                    color: isSelected ? '#ffffff' : 'var(--text-light-primary)',
+                    boxShadow: isSelected
+                      ? '3px 3px 0 var(--accent-ember)'
+                      : '2px 2px 0 var(--border-ink)',
                     transform: isSelected ? 'translate3d(-1px, -1px, 0)' : 'none',
                   }}
                 >
@@ -376,7 +378,7 @@ export function AboutSection() {
           {/* Active Genre Product Lens Spotlight Panel */}
           <div
             role="tabpanel"
-            className="mt-6 grid gap-5 rounded-2xl border-[2.5px] border-[var(--border-ink)] bg-[var(--bg-light-surface)] p-5 shadow-[4px_4px_0_#141210] md:grid-cols-12 md:items-center sm:p-6"
+            className="mt-6 grid gap-5 rounded-2xl border-[2.5px] border-[var(--border-ink)] bg-[var(--bg-light-surface)] p-5 shadow-[4px_4px_0_var(--border-ink)] md:grid-cols-12 md:items-center sm:p-6"
           >
             <div className="md:col-span-5">
               <span

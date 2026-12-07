@@ -35,7 +35,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--accent-ember);
+    outline: 3px solid var(--accent-gold);
     outline-offset: 3px;
   }
 }
@@ -48,7 +48,7 @@
   }
 }
 
-/* Reusable Neo-Brutalist Card (Light Game-Zine sections) */
+/* Reusable Neo-Brutalist Card (Prinny Frost sections) */
 .zine-card {
   background-color: var(--bg-light-surface);
   color: var(--text-light-primary);
@@ -64,7 +64,7 @@
   box-shadow: var(--shadow-ember-lg);
 }
 
-/* Reusable JD Card signature orange offset border */
+/* Signature JD Card with Prinny Scarf Crimson offset shadow */
 .jd-card {
   background-color: var(--bg-light-surface);
   color: var(--text-light-primary);
@@ -73,7 +73,7 @@
   box-shadow: var(--shadow-ember-md);
 }
 
-/* Reusable Forge Card (Dark Showcase section) */
+/* Reusable Dark Prinny Night Card (Projects & Showcase) */
 .forge-card {
   background-color: var(--bg-dark-surface);
   color: var(--text-dark-primary);
@@ -86,20 +86,20 @@
 
 .forge-card-interactive:hover {
   transform: translate3d(0, -4px, 0);
-  border-color: var(--accent-ember);
+  border-color: var(--accent-gold);
 }
 
-/* Subtle architectural grid background for light zine sections */
+/* Subtle architectural grid background for Prinny Frost sections */
 .bg-zine-grid {
   background-color: var(--bg-light-canvas);
-  background-image: radial-gradient(rgba(20, 18, 16, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(61, 69, 155, 0.11) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* Subtle dark forge mesh background */
+/* Subtle Prinny Midnight Navy dot background for Projects section */
 .bg-forge-grid {
   background-color: var(--bg-dark-canvas);
-  background-image: radial-gradient(rgba(232, 93, 42, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(103, 112, 212, 0.16) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 

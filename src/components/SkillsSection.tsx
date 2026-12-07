@@ -71,7 +71,7 @@ export function SkillsSection() {
       <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="skills-reveal mb-10 max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--border-ink)] bg-[var(--card-lavender)] px-3.5 py-1 font-mono text-xs font-bold tracking-wider text-[var(--accent-prinny)] shadow-[3px_3px_0_#141210]">
+          <span className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--border-ink)] bg-[var(--card-lavender)] px-3.5 py-1 font-mono text-xs font-bold tracking-wider text-[var(--accent-prinny)] shadow-[3px_3px_0_var(--border-ink)]">
             {t.skills.sectionTag}
           </span>
           <h2 className="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">
@@ -86,7 +86,7 @@ export function SkillsSection() {
           {/* Left Column — V2.png Inspired Thought-Cloud + Lounging Prinny (P1.png) */}
           <div className="skills-reveal flex flex-col items-center lg:col-span-5">
             {/* Crisp Neo-Brutalist Thought Cloud Container (Zero Canva watermark!) */}
-            <div className="relative w-full rounded-[36px] border-[3px] border-[var(--border-ink)] bg-[var(--bg-light-surface)] p-6 shadow-[6px_6px_0_#141210] sm:p-7">
+            <div className="relative w-full rounded-[36px] border-[3px] border-[var(--border-ink)] bg-[var(--bg-light-surface)] p-6 shadow-[6px_6px_0_var(--border-ink)] sm:p-7">
               {/* Decorative Comic Cloud Lobe Accents */}
               <div className="flex items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-2">

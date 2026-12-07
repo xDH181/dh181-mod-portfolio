@@ -81,11 +81,11 @@ export function ProjectModal({ project, vaultClip, onClose }: ProjectModalProps)
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/82 p-3 backdrop-blur-md sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#090a1a]/85 p-3 backdrop-blur-md sm:p-6"
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-[24px] border-2 border-[var(--accent-ember)] bg-[var(--bg-dark-surface)] text-[var(--text-dark-primary)] shadow-[0_24px_70px_rgba(0,0,0,0.75)]"
+        className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-[24px] border-2 border-[var(--accent-prinny-bright)] bg-[var(--bg-dark-surface)] text-[var(--text-dark-primary)] shadow-[0_24px_70px_rgba(9,10,26,0.75)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sticky Modal Header */}

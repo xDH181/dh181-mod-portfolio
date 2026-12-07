@@ -1,7 +1,7 @@
 # DESIGN SYSTEM — DH181 Game Product Intern Portfolio (`Mod_Porfolio`)
 
 > **Vai trò thực hiện:** Agent A (Architect) + `image-to-code` & `visual-design`  
-> **Định hướng phong cách:** **Dual-Contrast: Dark Elden-Forge × Neo-Brutalist Game Zine**
+> **Định hướng phong cách (Gate 5 Refined):** **Unified Hero Prinny Palette (Prinny Midnight Cobalt × Prinny Belly Frost × Scarf Crimson × Beak Gold)**
 
 ---
 

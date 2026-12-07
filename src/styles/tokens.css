@@ -1,38 +1,44 @@
 /* ==========================================================================
-   DH181 — Mod_Porfolio 3-Tier Design Tokens
-   Direction: Dual-Contrast (Dark Elden-Forge × Neo-Brutalist Game Zine)
+   DH181 — Mod_Porfolio 3-Tier Design Tokens (Gate 5: Unified Prinny Palette)
+   Extracted directly from Hero Prinny (P0/P1/P2 & HeroClip):
+   - Plumage Cobalt / Midnight Indigo (#111329, #1A1E3D, #3D459B)
+   - Belly Frost White (#F3F4FC, #FFFFFF)
+   - Hero Scarf Crimson (#C93636, #9E2121)
+   - Golden Beak (#F2C14E, #FEF5D4)
+   - Waist Pouch Leather (#7A5A43)
    ========================================================================== */
 
 :root {
-  /* Dark Layer (Hero Banner & Mod Showcase) */
-  --bg-dark-canvas: #0b0a0f;
-  --bg-dark-surface: #16141e;
-  --bg-dark-elevated: #211e2d;
-  --text-dark-primary: #faf7f2;
-  --text-dark-secondary: #c8c2b8;
-  --border-dark-subtle: rgba(250, 247, 242, 0.16);
+  /* Dark Prinny Night Layer (Hero, Projects, Modal, Footer) */
+  --bg-dark-canvas: #111329;
+  --bg-dark-surface: #1a1e3d;
+  --bg-dark-elevated: #242952;
+  --text-dark-primary: #f7f8ff;
+  --text-dark-secondary: #bcc2e2;
+  --border-dark-subtle: rgba(188, 194, 226, 0.2);
 
-  /* Bright Game-Zine Layer (Bio & Skills — inspired by JD.png, H1, V1, V2) */
-  --bg-light-canvas: #f6f1e7;
-  --bg-light-surface: #fffdf9;
-  --bg-light-muted: #ede5d8;
-  --text-light-primary: #141210;
-  --text-light-secondary: #46403b;
-  --border-ink: #141210;
+  /* Light Prinny Frost Layer (Bio & Skills) */
+  --bg-light-canvas: #f3f4fc;
+  --bg-light-surface: #ffffff;
+  --bg-light-muted: #e1e4f5;
+  --text-light-primary: #161830;
+  --text-light-secondary: #43486b;
+  --border-ink: #161830;
 
-  /* Brand & Semantic Accents */
-  --accent-ember: #e85d2a;
-  --accent-ember-hover: #d14a1a;
-  --accent-ember-ink: #b83e12;
-  --accent-prinny: #3b3b8c;
-  --accent-prinny-bright: #5254b8;
-  --accent-gold: #eab308;
+  /* Prinny Signature Accents */
+  --accent-ember: #c93636; /* Hero Prinny Red Scarf */
+  --accent-ember-hover: #ad2828;
+  --accent-ember-ink: #9e2121; /* WCAG AA/AAA crimson text on light */
+  --accent-prinny: #3d459b; /* Prinny Cobalt Plumage */
+  --accent-prinny-bright: #6770d4;
+  --accent-gold: #f2c14e; /* Prinny Golden Beak */
+  --accent-pouch: #7a5a43; /* Prinny Leather Pouch */
 
-  /* Pop Comic Card Surfaces (from H1.png & V1.png — WCAG AAA ink contrast) */
-  --card-sky: #dbeafe;
-  --card-sun: #fef3c7;
-  --card-crimson: #fee2e2;
-  --card-lavender: #ede9fe;
+  /* Cohesive Prinny Pop Card Surfaces (WCAG AAA with #161830 ink) */
+  --card-sky: #e4e7fb; /* Soft Prinny Plumage Blue */
+  --card-sun: #fef5d4; /* Soft Prinny Beak Gold */
+  --card-crimson: #fde7e7; /* Soft Prinny Scarf Crimson */
+  --card-lavender: #ece9fc; /* Soft Netherworld Periwinkle */
 
   /* Typography */
   --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
@@ -60,7 +66,7 @@
   --shadow-ink-md: 5px 5px 0 var(--border-ink);
   --shadow-ember-md: 5px 5px 0 var(--accent-ember);
   --shadow-ember-lg: 7px 7px 0 var(--accent-ember);
-  --shadow-forge: 0 20px 48px rgba(0, 0, 0, 0.48);
+  --shadow-forge: 0 18px 42px rgba(9, 10, 26, 0.5);
 
   /* Motion Timing */
   --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);

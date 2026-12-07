@@ -40,8 +40,8 @@ export function ContactFooter({ onNavigate }: ContactFooterProps) {
       className="relative border-t border-[var(--border-dark-subtle)] bg-[var(--bg-dark-surface)] px-4 pb-12 pt-16 text-[var(--text-dark-primary)] sm:px-6 lg:pt-20"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Highlight Recruiter CTA Card */}
-        <div className="rounded-[26px] border-2 border-[var(--accent-ember)] bg-[var(--bg-dark-canvas)] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)] sm:p-8 lg:p-10">
+        {/* Highlight Recruiter CTA Card in Prinny Night & Gold */}
+        <div className="rounded-[26px] border-2 border-[var(--accent-prinny-bright)] bg-[var(--bg-dark-canvas)] p-6 shadow-[0_20px_50px_rgba(9,10,26,0.55)] sm:p-8 lg:p-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-4 sm:items-center">
               <img
@@ -49,10 +49,10 @@ export function ContactFooter({ onNavigate }: ContactFooterProps) {
                 alt="Hero Prinny Mascot"
                 width={80}
                 height={80}
-                className="h-16 w-16 shrink-0 rounded-2xl border-2 border-[var(--accent-ember)] bg-[var(--bg-dark-elevated)] object-contain p-1 sm:h-20 sm:w-20"
+                className="h-16 w-16 shrink-0 rounded-2xl border-2 border-[var(--accent-gold)] bg-[var(--bg-dark-elevated)] object-contain p-1 sm:h-20 sm:w-20"
               />
               <div>
-                <p className="font-mono text-xs font-bold tracking-wider text-[var(--accent-ember)]">
+                <p className="font-mono text-xs font-bold tracking-wider text-[var(--accent-gold)]">
                   {t.contact.badge}
                 </p>
                 <h2 className="mt-1 text-2xl font-extrabold sm:text-4xl">

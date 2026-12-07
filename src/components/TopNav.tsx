@@ -55,8 +55,8 @@ export function TopNav({ activeSection, onNavigate }: TopNavProps) {
           opacity: isOnHero ? 0 : 1,
           pointerEvents: isOnHero ? 'none' : 'auto',
           backgroundColor: isLightThemeSection
-            ? 'rgba(246, 241, 231, 0.92)'
-            : 'rgba(11, 10, 15, 0.82)',
+            ? 'rgba(243, 244, 252, 0.94)'
+            : 'rgba(17, 19, 41, 0.88)',
           borderBottom: isLightThemeSection
             ? '2px solid var(--border-ink)'
             : '1px solid var(--border-dark-subtle)',
