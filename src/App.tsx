@@ -4,12 +4,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { useGSAP } from '@gsap/react';
 import { AboutSection } from './components/AboutSection';
+import { ContactFooter } from './components/ContactFooter';
 import { HeroSection } from './components/HeroSection';
 import { PrinnyCursor } from './components/PrinnyCursor';
+import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
 import { TopNav, type SectionId } from './components/TopNav';
-import { PORTFOLIO_CONFIG } from './data/portfolioConfig';
-import { useLanguage } from './hooks/useLanguage';
 import { usePointerCapability } from './hooks/usePointerCapability';
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, useGSAP);
@@ -17,7 +17,6 @@ gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, useGSAP);
 const SECTION_IDS: SectionId[] = ['hero', 'about', 'skills', 'projects', 'contact'];
 
 export function App() {
-  const { t } = useLanguage();
   const { prefersReducedMotion } = usePointerCapability();
   const appRef = useRef<HTMLDivElement | null>(null);
   const [activeSection, setActiveSection] = useState<SectionId>('hero');
@@ -86,39 +85,12 @@ export function App() {
         {/* PAGE 2.1: Thought-Cloud Skills, Filterable Toolkit & Languages */}
         <SkillsSection />
 
-        {/* PAGE 3 Preview Anchor (Full 4 Flagship Mods + 9-Clip Vault coming in Gate 4) */}
-        <section
-          id="projects"
-          data-section="projects"
-          className="bg-forge-grid min-h-[55dvh] border-t-4 border-[var(--accent-ember)] px-4 py-24 text-[var(--text-dark-primary)] sm:px-6"
-        >
-          <div className="mx-auto max-w-7xl">
-            <p className="font-mono text-xs font-bold tracking-wider text-[var(--accent-gold)]">
-              {t.projects.sectionTag}
-            </p>
-            <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">{t.projects.sectionTitle}</h2>
-            <p className="mt-3 max-w-2xl text-sm text-[var(--text-dark-secondary)]">
-              {t.projects.sectionSubtitle}
-            </p>
-          </div>
-        </section>
-
-        {/* PAGE 4 Contact Anchor (Full Recruiter CTA Footer coming in Gate 4) */}
-        <footer
-          id="contact"
-          data-section="contact"
-          className="border-t border-[var(--border-dark-subtle)] bg-[var(--bg-dark-surface)] px-4 py-16 text-[var(--text-dark-primary)] sm:px-6"
-        >
-          <div className="mx-auto max-w-7xl">
-            <p className="font-mono text-xs font-bold text-[var(--accent-ember)]">
-              {t.contact.badge}
-            </p>
-            <p className="mt-2 text-lg font-bold">
-              {PORTFOLIO_CONFIG.email} · {PORTFOLIO_CONFIG.phone}
-            </p>
-          </div>
-        </footer>
+        {/* PAGE 3: 4 Flagship Mod Case Studies, Product Breakdown Modal & 9-Clip Vault */}
+        <ProjectsSection />
       </main>
+
+      {/* PAGE 4: Recruiter Contact CTA Footer */}
+      <ContactFooter onNavigate={handleNavigate} />
     </div>
   );
 }
