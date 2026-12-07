@@ -1,0 +1,18 @@
+# Dependencies & Build
+node_modules/
+dist/
+.vite/
+*.local
+
+# Workspace skill junction (auto-linked)
+.codex/skills/
+
+# Large raw source videos (kept intact on disk, web-optimized copies live in public/media/)
+video/
+asset/Horizontal/*.mp4
+asset/Vertical/*.mp4
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+cấu trúc Portfolio
+trang 1 : sẽ là trang hiện clip Hero banner (Auto loop)
+cuộn xuống trang 2 : thông tin cơ bản của bản thân và kỹ năng nếu đủ chỗ
+trang 2.1 (nếu không đủ chỗ để hiện tất cả thông tin của bản thân một cách thoải mái thì thêm trang này để nói về skills)
+cuộn xuống trang 3 là thông tin về dự án ( các bản mod )
+
+Yêu cầu : - phải có hiệu ứng cuộn chuyển trang mượt mà giữa các trang. và hỗ trợ responsive trên giao diện máy tính lẫn điện thoại
+	  - dùng gif mouse để thay thế con trỏ chuột khi di chuyển trong không gian của PortFolio
+
+- Ở mục Horizone và Vertical tôi có để các hình H1,H2,V1,V2,V3 là tương ứng với những gợi ích bố cục trình bày cho các trang tương ứng. H là dành cho khi người dùng đang xem bằng pc hay laptop, 1 là số trang sau Banner, như vậy H1 tương ứng với gợi ý cách trình bày cho trang pc ngay sau banner 1 trang. còn V là khi người dùng sử dụng điện thoại tỉ lệ dọc. Trong đó cũng có 2 clip chính là 2 clip để dùng hiển thị cho trang banner. các clip được set chế độ auto loop không bao giờ ngừng cho tới khi người dùng cuộn sang trang khác hoàn toàn.
+
+- lưu ý : H1, V1,... chỉ là gợi ý bố cục trình bày chứ không phải quy định phải thiết kế như vậy.

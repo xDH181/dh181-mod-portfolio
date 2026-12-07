@@ -1,0 +1,19 @@
+Lê Hải Đăng,email,sdt,link github,link porfolio,
+Học Vấn: sinh viên năm cuối nghành khoa học máy tính đại học Tôn Đức Thắng. 
+kinh nghiệm : đã có kinh nghiệm trong lĩnh vực mod game đặc biệt với tựa game elden ring. 
+các ngôn ngữ có thể sử dụng : java, python, lua. 
+Các tool có thể dùng : VScode, antigravity, blender + mcp, excel, photoshop, canva, gemini, chatgpt, DSAnimationstudio, witchybnd, Smithbox. 
+Các dự án : Merge nhiều bản mod lớn của Elden ring có nhiều conflict do các modder sử dụng trùng các slot id trống của game (Covergence + The forge + clever's modpack,...) , tạo thêm spell into shadow cho game (tận dụng các hoạt ảnh có sẵn của game, tổng hợp và sắp xếp lại để tạo cơ chế mới), điều chỉnh hoạt ảnh nhân vật, tạo moveset mới (thiết kế lại chuỗi hành động của nhân vật đối với một vũ khí cố định, tạo ra đối tượng mới chứ không ghi đè, có đầy đủ vfx,spf và hitbox),... 
+Kỹ năng : reverse engineering, phân tích thuật toán, thiết kế moveset, điều chỉnh model 3d, nghiên cứu độc lập, thuyết trình.
+từng chơi qua đa dạng thể loại game :
+- JRPG : Persona 4 Golden, Disgaea series, FireEmblem three house 
+- Collect, deck build : Yugioh master duel, Pokemon tcg
+- Looter Shooter: Warframe
+- Moba : LOL, Wildrift
+- Action RPG : Darksoul 1, Elden Ring, Monster Hunter series
+- Racing : Asphalt 8,9
+- Platformer : Megaman X4, Astrobot
+- fighting : Street fighter V, Bloody Roar 2
+- Cozy : Stardew Valley, Doraemon season story
+- Sandbox : Minecraft, Terraria
+- BoardGame : Coup, Exploding Kittens, Uno, Monopoly,...
